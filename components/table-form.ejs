@@ -1,0 +1,90 @@
+<div class="modal fade" id="addProjectModal" tabindex="-1" aria-labelledby="addProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addProjectModalLabel"> Add Project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/projects" method="POST">
+                <div class="modal-body">
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label for="projectName" class="form-label">
+                            Name
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="projectName"
+                            name="name"
+                            placeholder="Project name"
+                            required
+                        >
+                    </div>
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="projectDescription" class="form-label">
+                            Description
+                        </label>
+                        <textarea
+                            class="form-control"
+                            id="projectDescription"
+                            name="description"
+                            rows="3"
+                            placeholder="Describe your project"
+                            required
+                        ></textarea>
+                    </div>
+                    <!-- Status -->
+                    <div class="mb-3">
+                        <label for="projectStatus" class="form-label">
+                            Status
+                        </label>
+                        <select
+                            class="form-select"
+                            id="projectStatus"
+                            name="status"
+                            required
+                        >
+                            <option value="" selected disabled>
+                                Select status
+                            </option>
+                            <option value="Pending">Pending</option>
+                            <option value="Planning">Planning</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <!-- Progress -->
+                    <div class="mb-3">
+                        <label for="projectProgress" class="form-label">
+                            Progress
+                        </label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="projectProgress"
+                            name="progress"
+                            min="0"
+                            max="100"
+                            step="1"
+                            value="0"
+                            required
+                        >
+                        <div class="form-text">
+                            Enter a value between 0 and 100.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Add Project
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

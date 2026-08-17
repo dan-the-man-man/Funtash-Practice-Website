@@ -1,0 +1,36 @@
+<% projects.forEach(project => { %>
+    <tr>
+        <td>
+            <strong>
+                <%= project.name %>
+            </strong>
+            <div class="text-body-secondary small">
+                <%= project.description %>
+            </div>
+        </td>
+        <td>
+            <span class="badge text-bg-primary">
+                <%= project.status %>    
+            </span>
+        </td>
+        <td style="width: 250px;">
+            <div class="d-flex align-items-center gap-2">
+                <div class="progress flex-grow-1">
+                    <div class="progress-bar" style="width: <%= project.progress %>%;"></div>
+                </div>
+                <small>
+                    <%= project.progress %>%    
+                </small>
+            </div>
+        </td>
+        <td>
+            <%= project.created %>    
+        </td>
+        <td class="text-end">
+            <button class="btn btn-sm btn-outline-secondary">
+                <img src="/pencil.svg">
+            </button>
+        </td>
+    </tr>
+<% }); %>
+
