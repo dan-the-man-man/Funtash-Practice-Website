@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <%- include("../components/navbar.ejs") %>
+    <main class="d-flex flex-grow-1">
+        <aside style="width: 220px;">
+            <%- include("../components/sidebar.ejs") %>
+        </aside>
+
+        <section class="flex-grow-1 p-4 bg-body-secondary">
+            <hr>
+            <div style="display: flex; gap: 40px; margin-bottom: 30px;">
+                <div style="flex: 1;">
+                    <h4>Email Preferences</h4>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="newsletterCheck" checked>
+                        <label class="form-check-label" for="newsletterCheck">
+                            Receive newsletter
+                        </label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="promotionsCheck">
+                        <label class="form-check-label" for="promotionsCheck">
+                            Receive promotional emails
+                        </label>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <h4>Account Settings</h4>
+                    <div class="mb-3">
+                        <label for="language" class="form-label">
+                            Preferred Language
+                        </label>
+                        <select class="form-select" id="language">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Deutsch</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="timezone" class="form-label">
+                            Time Zone
+                        </label>
+                        <select class="form-select" id="timezone">
+                            <option value="UTC-8">Pacific Time (PT)</option>
+                            <option value="UTC-5">Eastern Time (ET)</option>
+                            <option value="UTC+0">Coordinated Universal Time (UTC)</option>
+                            <option value="UTC+1">Central European Time (CET)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div style="display: flex; gap: 40px; margin-bottom: 30px;">
+                <div style="flex: 1;">
+                    <h4>Change Password</h4>
+                    <div class="mb-3">
+                        <label for="currentPassword" class="form-label">
+                            Current Password
+                        </label>
+                        <input type="password"
+                            class="form-control"
+                            id="currentPassword">
+                    </div>
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label">
+                            New Password
+                        </label>
+                        <input type="password"
+                            class="form-control"
+                            id="newPassword">
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">
+                            Confirm New Password
+                        </label>
+                        <input type="password"
+                            class="form-control"
+                            id="confirmPassword">
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <h4>Privacy Settings</h4>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox"
+                            class="form-check-input"
+                            id="profileVisibilityCheck"
+                            checked>
+                        <label class="form-check-label"
+                            for="profileVisibilityCheck">
+                            Make profile visible to others
+                        </label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox"
+                            class="form-check-input"
+                            id="activityTrackingCheck"
+                            checked>
+                        <label class="form-check-label"
+                            for="activityTrackingCheck">
+                            Allow activity tracking for personalized experience
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn btn-secondary">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+            </div>
+        </section>
+    </main>
+    <%- include("../components/footer.ejs") %>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/index.js"></script>
+</body>
+</html>

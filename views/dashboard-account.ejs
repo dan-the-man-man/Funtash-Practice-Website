@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <%- include("../components/navbar.ejs") %>
+    <main class="d-flex flex-grow-1">
+        <aside style="width: 220px;">
+            <%- include("../components/sidebar.ejs") %>
+        </aside>
+
+        <section class="flex-grow-1 p-4 bg-body-secondary">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <h1>Account</h1>
+                    <p class="text-body-secondary">
+                        Manage your account and profile information.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Account Status</p>
+                            <h3>Active</h3>
+                            <small class="text-success">Everything is up to date</small>
+                        </div>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Projects</p>
+                            <h3>12</h3>
+                            <small class="text-body-secondary">Total projects</small>
+                        </div>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Member Since</p>
+                            <h3>2026</h3>
+                            <small class="text-body-secondary">January 12</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Profile Information</h5>
+                        <div style="display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin-top: 20px;">
+                            <div>
+                                <label class="form-label">Name</label>
+                                <input type="text"
+                                    class="form-control"
+                                    value="John Doe">
+                            </div>
+                            <div>
+                                <label class="form-label">Email</label>
+                                <input type="email"
+                                    class="form-control"
+                                    value="john@example.com">
+                            </div>
+                            <div>
+                                <label class="form-label">Username</label>
+                                <input type="text"
+                                    class="form-control"
+                                    value="johndoe">
+                            </div>
+                            <button class="btn btn-primary" style="width: fit-content;">
+                                Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Account Activity</h5>
+                        <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                            <div>
+                                <strong>Profile updated</strong>
+                                <small class="d-block text-body-secondary">
+                                    Today
+                                </small>
+                            </div>
+                            <div>
+                                <strong>Password changed</strong>
+                                <small class="d-block text-body-secondary">
+                                    3 days ago
+                                </small>
+                            </div>
+                            <div>
+                                <strong>New project created</strong>
+                                <small class="d-block text-body-secondary">
+                                    1 week ago
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <%- include("../components/footer.ejs") %>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/index.js"></script>
+</body>
+</html>

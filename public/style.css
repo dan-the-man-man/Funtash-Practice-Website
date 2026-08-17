@@ -1,0 +1,36 @@
+#navbar-title {
+    font-size: x-large;
+    font-weight: bold;
+    font-style: italic;
+}
+
+#footer-div {
+    padding: 5px 70px 30px;
+}
+
+.sidebar-link {
+    color: #343a40 !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: #212529 !important;
+    background-color: #adb5bd !important;
+}
+
+.sidebar-link.active {
+    color: #212529 !important;
+    background-color: #9aa0a5 !important;
+}
+
+.icon {
+    filter: brightness(0) saturate(100%) invert(90%);
+}
+
+.table td {
+    padding: 1rem;
+}
+
+.table th {
+    padding: 1rem;
+}

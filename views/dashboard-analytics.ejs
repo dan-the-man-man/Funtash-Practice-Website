@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <%- include("../components/navbar.ejs") %>
+    <main class="d-flex flex-grow-1">
+        <aside style="width: 220px;">
+            <%- include("../components/sidebar.ejs") %>
+        </aside>
+
+        <section class="flex-grow-1 p-4 bg-body-secondary">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <h1>Analytics</h1>
+                    <p class="text-body-secondary">
+                        Monitor performance and usage statistics.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Visitors</p>
+                            <h3>24,892</h3>
+                            <small class="text-success">+14.2%</small>
+                        </div>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Sessions</p>
+                            <h3>18,431</h3>
+                            <small class="text-success">+9.7%</small>
+                        </div>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Conversion Rate</p>
+                            <h3>12.8%</h3>
+                            <small class="text-success">+2.1%</small>
+                        </div>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <p class="text-body-secondary mb-2">Bounce Rate</p>
+                            <h3>31.4%</h3>
+                            <small class="text-danger">+1.8%</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Performance</h5>
+                        <p class="text-body-secondary">
+                            Website performance during the current period.
+                        </p>
+
+                        <img src="../assets/graph2.png"
+                            class="img-fluid"
+                            alt="Performance graph">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <h5>Top Pages</h5>
+                            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                                <span>Dashboard <strong class="float-end">8,421</strong></span>
+                                <span>Projects <strong class="float-end">5,231</strong></span>
+                                <span>Overview <strong class="float-end">4,872</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <div class="card-body">
+                            <h5>Traffic Sources</h5>
+                            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                                <span>Direct <strong class="float-end">42%</strong></span>
+                                <span>Search <strong class="float-end">35%</strong></span>
+                                <span>Social <strong class="float-end">23%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <%- include("../components/footer.ejs") %>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/index.js"></script>
+</body>
+</html>
