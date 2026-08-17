@@ -26,10 +26,15 @@
         <td>
             <%= project.created %>    
         </td>
-        <td class="text-end">
+        <td class="text-end d-flex justify-content-end align-items-center gap-2 p-4">
             <button class="btn btn-sm btn-outline-secondary">
                 <img src="/pencil.svg">
             </button>
+            <form action="/projects/<%= project.id %>/delete" method="POST">
+                <button class="btn btn-sm btn-outline-secondary btn-danger">
+                    <img src="/trash2.svg">
+                </button>
+            </form>
         </td>
     </tr>
 <% }); %>

@@ -71,6 +71,12 @@ app.post("/projects", (req, res) => {
     res.redirect("/dashboard/projects")
 })
 
+app.post("/projects/:id/delete", (req, res) => {
+    let delId = Number(req.params.id);
+    projects = projects.filter(project => project.id !== delId)
+    res.redirect("/dashboard/projects")
+})
+
 app.get("/dashboard/account", (req, res) => {
     res.render("dashboard-account.ejs");
 })
