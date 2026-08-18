@@ -34,3 +34,7 @@
 .table th {
     padding: 1rem;
 }
+
+.progress-bar {
+    width: var(--progress);
+}

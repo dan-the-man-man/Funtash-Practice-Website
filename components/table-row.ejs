@@ -1,5 +1,6 @@
 <% projects.forEach(project => { %>
     <tr>
+        <!-- Project Name & Description -->
         <td>
             <strong>
                 <%= project.name %>
@@ -8,26 +9,38 @@
                 <%= project.description %>
             </div>
         </td>
+        <!-- Project Status -->
         <td>
             <span class="badge text-bg-primary">
                 <%= project.status %>    
             </span>
         </td>
+        <!-- Project Progress -->
         <td style="width: 250px;">
             <div class="d-flex align-items-center gap-2">
                 <div class="progress flex-grow-1">
-                    <div class="progress-bar" style="width: <%= project.progress %>%;"></div>
+                    <div class="progress-bar" style="--progress: <%= project.progress %>%"></div>
                 </div>
                 <small>
                     <%= project.progress %>%    
                 </small>
             </div>
         </td>
+        <!-- Project Created -->
         <td>
             <%= project.created %>    
         </td>
-        <td class="text-end d-flex justify-content-end align-items-center gap-2 p-4">
-            <button class="btn btn-sm btn-outline-secondary">
+        <!-- Project Buttons-->
+        <td class="text-end d-flex gap-2 p-4">
+            <button 
+                class="btn btn-sm btn-outline-secondary edit-project" 
+                data-id="<%= project.id %>" 
+                data-name="<%= project.name %>"
+                data-description="<%= project.description %>"
+                data-status="<%= project.status %>"
+                data-progress="<%= project.progress %>"
+                data-bs-toggle="modal" 
+                data-bs-target="#addProjectModal">
                 <img src="/pencil.svg">
             </button>
             <form action="/projects/<%= project.id %>/delete" method="POST">

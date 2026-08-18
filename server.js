@@ -13,6 +13,7 @@ app.listen(port, () => {
   console.log(`Listening on port ${port}`);
 });
 
+// All WEB PAGE GETS:
 app.get("/", (req, res) => {
     res.render("home.ejs");
 })
@@ -41,6 +42,11 @@ app.get("/dashboard/analytics", (req, res) => {
     res.render("dashboard-analytics.ejs");
 })
 
+app.get("/dashboard/account", (req, res) => {
+    res.render("dashboard-account.ejs");
+})
+// WEB PAGE GET FINISHED
+
 let projects = [
     {
         id: 1,
@@ -48,7 +54,7 @@ let projects = [
         description: "Company Website Redesign",
         status: "Completed",
         progress: 100,
-        created: "12 Aug 2026",
+        created: "8/12/2026",
     }
 ];
 
@@ -71,13 +77,25 @@ app.post("/projects", (req, res) => {
     res.redirect("/dashboard/projects")
 })
 
+app.post("/projects/:id", (req, res) => {
+    let oldId = Number(req.params.id);
+    let newProject = {
+        id: oldId,
+        name: req.body.name,
+        description: req.body.description,
+        status: req.body.status,
+        progress: req.body.progress,
+        created: new Date().toLocaleDateString()
+    }
+    const index = projects.findIndex(project => project.id === oldId);
+    if (index !== -1) { projects[index] = newProject; }
+    res.redirect("/dashboard/projects")
+})
+
 app.post("/projects/:id/delete", (req, res) => {
     let delId = Number(req.params.id);
     projects = projects.filter(project => project.id !== delId)
     res.redirect("/dashboard/projects")
 })
 
-app.get("/dashboard/account", (req, res) => {
-    res.render("dashboard-account.ejs");
-})
 
