@@ -11,10 +11,6 @@
 <body class="d-flex flex-column min-vh-100">
     <%- include("../components/navbar.ejs") %>
     <main class="d-flex flex-grow-1">
-        <aside style="width: 220px;">
-            <%- include("../components/sidebar.ejs") %>
-        </aside>
-
         <section class="flex-grow-1 p-4 bg-body-secondary">
             <div class="row">
                 <div class="py-3 pt-md-5 pb-md-4 mx-auto text-center" style="width: 70%; margin: 0 auto;">
@@ -22,8 +18,8 @@
                     <p class="lead">Quickly build an effective pricing table for your potential customers with this Bootstrap example. It's built with default Bootstrap components and utilities with little customization.</p>
                 </div>
             </div>
-            <div class="row" id="card-deck">
-                <div class="col-4 mb-3 text-center">
+            <div class="row justify-content-center" id="card-deck">
+                <div class="col-3 mb-3 text-center">
                     <div class="card mb-4 box-shadow">
                         <div class="card-header">
                             <h4 class="my-0 font-weight-normal">Free</h4>
@@ -40,7 +36,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-4 mb-3 text-center">
+                <div class="col-3 mb-3 text-center">
                     <div class="card mb-4 box-shadow">
                         <div class="card-header">
                             <h4 class="my-0 font-weight-normal">Pro</h4>
@@ -57,7 +53,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-4 mb-3 text-center">
+                <div class="col-3 mb-3 text-center">
                     <div class="card mb-4 box-shadow">
                         <div class="card-header">
                             <h4 class="my-0 font-weight-normal">Enterprise</h4>

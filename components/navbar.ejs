@@ -18,7 +18,17 @@
                     <ul class="dropdown-menu" style="background-color: lightgray;">
                         <li><a class="dropdown-item" href="/more/about">About</a></li>
                         <li><a class="dropdown-item" href="/more/contact">Contacts</a></li>
-                        <li><a class="dropdown-item" href="/more/settings">Settings</a></li>
+                        <!-- Changing dropdown items when logged in -->
+                        <% if (isAuthenticated) { %>
+                            <li><a class="dropdown-item" href="/dashboard/overview">Dashboard</a></li>
+                            <li>
+                                <form action="/logout" method="POST">
+                                    <button type="submit" class="dropdown-item">Logout</button>
+                                </form>
+                            </li>
+                        <% } else { %>
+                            <li><a class="dropdown-item" href="/more/auth">Authenticate</a></li>
+                        <% } %>
                     </ul>
                 </li>
             </ul>

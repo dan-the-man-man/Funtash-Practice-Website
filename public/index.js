@@ -20,3 +20,15 @@ $(".edit-project").click(function(){
     $("#projectProgress").val( $(this).data("progress") )
 })
 
+// Checking if passwords match in /register form.
+$("#registerConfirmPassword").on("input", function () {
+    const password = $("#registerPassword").val();
+    const confirmPassword = $(this).val();
+
+    if (password !== confirmPassword) {
+        this.setCustomValidity("Passwords do not match.");
+    } else {
+        this.setCustomValidity("");
+    }
+});
+
