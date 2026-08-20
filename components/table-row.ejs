@@ -28,8 +28,12 @@
         </td>
         <!-- Project Created -->
         <td>
-            <%= project.created %>    
+            <%= project.created.toLocaleDateString() %>  
         </td>
+        <!-- Project Edited -->
+         <td>
+            <%= project.edited.toLocaleDateString() %>
+         </td>
         <!-- Project Buttons-->
         <td class="text-end d-flex gap-2 p-4">
             <button 
